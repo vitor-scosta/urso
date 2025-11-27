@@ -1,0 +1,157 @@
+[gd_scene load_steps=26 format=3 uid="uid://dhkf8xewl4fvn"]
+
+[ext_resource type="Script" uid="uid://sektn623mo0" path="res://scripts/Panda.gd" id="1_o1spf"]
+[ext_resource type="Texture2D" uid="uid://bfthtxb3bn3a1" path="res://images/idle_frames/frame_idle_000.png" id="2_jdxte"]
+[ext_resource type="Texture2D" uid="uid://c4yx3rbtfnf7c" path="res://images/walk_frames/frame_walk_001.png" id="3_yl4b0"]
+[ext_resource type="Texture2D" uid="uid://cd1tqakseymi8" path="res://images/walk_frames/frame_walk_002.png" id="4_cyl1w"]
+[ext_resource type="Texture2D" uid="uid://bdxinwhr5cqa4" path="res://images/walk_frames/frame_walk_003.png" id="5_rcim2"]
+[ext_resource type="Texture2D" uid="uid://ciavey3v8r26q" path="res://images/walk_frames/frame_walk_000.png" id="6_pjcm8"]
+[ext_resource type="Texture2D" uid="uid://ch8beolxwlyqj" path="res://images/blink_frames/frame_blink_000.png" id="6_yl4b0"]
+[ext_resource type="Texture2D" uid="uid://cks33joy16cpk" path="res://images/blink_frames/frame_blink_001.png" id="7_cyl1w"]
+[ext_resource type="Texture2D" uid="uid://j8ktnd75ckmv" path="res://images/hit_frames/frame_hit_001.png" id="9_o1spf"]
+[ext_resource type="Texture2D" uid="uid://bhltakv7youyt" path="res://images/hit_frames/frame_hit_000.png" id="10_h05on"]
+[ext_resource type="Texture2D" uid="uid://c3rd32ukd7pa7" path="res://images/hitdeath_frames/frame_hitdeath_000.png" id="11_0prwk"]
+[ext_resource type="Texture2D" uid="uid://dau5oqqsws282" path="res://images/hitdeath_frames/frame_hitdeath_001.png" id="12_ysgwx"]
+[ext_resource type="Texture2D" uid="uid://d3twepd525y4h" path="res://images/hitdeath_frames/frame_hitdeath_007.png" id="13_0e2a1"]
+[ext_resource type="Texture2D" uid="uid://c62wsr7le7nam" path="res://images/hitdeath_frames/frame_hitdeath_008.png" id="14_wo17a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1rkq8"]
+size = Vector2(19, 20)
+
+[sub_resource type="Animation" id="Animation_khinc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_jdxte")]
+}
+
+[sub_resource type="Animation" id="Animation_62xfe"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_0prwk"), ExtResource("12_ysgwx"), ExtResource("13_0e2a1"), ExtResource("14_wo17a")]
+}
+
+[sub_resource type="Animation" id="Animation_v6fml"]
+resource_name = "fall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.26666668, 0.5, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_yl4b0"), ExtResource("2_jdxte"), ExtResource("4_cyl1w"), ExtResource("5_rcim2")]
+}
+
+[sub_resource type="Animation" id="Animation_a1q5d"]
+resource_name = "hurt"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.23333333, 0.6333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("9_o1spf"), ExtResource("10_h05on")]
+}
+
+[sub_resource type="Animation" id="Animation_p0vlq"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("6_yl4b0"), ExtResource("7_cyl1w"), ExtResource("6_yl4b0")]
+}
+
+[sub_resource type="Animation" id="Animation_3li8b"]
+resource_name = "jump"
+
+[sub_resource type="Animation" id="Animation_mdl7e"]
+resource_name = "run"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.26666668, 0.53333336, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("6_pjcm8"), ExtResource("3_yl4b0"), ExtResource("4_cyl1w"), ExtResource("5_rcim2")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v6fml"]
+_data = {
+&"RESET": SubResource("Animation_khinc"),
+&"death": SubResource("Animation_62xfe"),
+&"fall": SubResource("Animation_v6fml"),
+&"hurt": SubResource("Animation_a1q5d"),
+&"idle": SubResource("Animation_p0vlq"),
+&"jump": SubResource("Animation_3li8b"),
+&"run": SubResource("Animation_mdl7e")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1x8v2"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1spf"]
+size = Vector2(19, 11.5)
+
+[node name="Panda" type="CharacterBody2D" groups=["player"]]
+collision_mask = 2
+script = ExtResource("1_o1spf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_jdxte")
+
+[node name="CollisionNormal" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 6)
+shape = SubResource("RectangleShape2D_1rkq8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_v6fml")
+}
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_1x8v2")
+
+[node name="CollisionRoll" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 10.25)
+shape = SubResource("RectangleShape2D_o1spf")
+disabled = true

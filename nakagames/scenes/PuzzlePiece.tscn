@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://brgyigb7jpp1o"]
+
+[sub_resource type="GDScript" id="GDScript_ep5ip"]
+script/source = "extends Area2D
+
+class_name PuzzlePiece
+
+# Puzzle piece properties
+@export var piece_id: int = 0
+@export var piece_color: Color = Color.YELLOW
+
+# Visual feedback
+@onready var sprite = $Sprite2D
+@onready var animation_player = $AnimationPlayer
+
+var is_collected = false
+
+func _ready():
+	# Set up visual appearance
+	if sprite:
+		sprite.modulate = piece_color
+	
+	# Connect interaction
+	area_entered.connect(_on_area_entered)
+
+func _on_area_entered(area):
+	# Check if player entered
+	if area.get_parent() is Player and not is_collected:
+		collect()
+
+func collect():
+	if is_collected:
+		return
+	
+	is_collected = true
+	
+	# Visual feedback
+	if animation_player:
+		animation_player.play(\"collect\")
+	
+	# Notify player
+	var player = get_tree().get_first_node_in_group(\"player\")
+	if player:
+		player.collect_puzzle_piece()
+	
+	# Remove after animation
+	await animation_player.animation_finished
+	queue_free()
+
+func interact():
+	collect()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1x8v2"]
+radius = 16.0
+
+[node name="PuzzlePiece" type="Area2D" groups=["puzzle_pieces"]]
+collision_layer = 16
+script = SubResource("GDScript_ep5ip")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1x8v2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

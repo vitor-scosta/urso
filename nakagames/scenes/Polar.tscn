@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://d2gc7fu3v4fci"]
+
+[ext_resource type="Script" uid="uid://bxkqcr3fxth0" path="res://scripts/Polar.gd" id="1_eregq"]
+[ext_resource type="Texture2D" uid="uid://dr5go0mf0o0pr" path="res://assets/hunter/jump.png" id="2_w6wjy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eregq"]
+size = Vector2(19, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eregq"]
+radius = 40.0
+
+[node name="Polar" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_eregq")
+metadata/_custom_type_script = "uid://bxkqcr3fxth0"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_w6wjy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 6)
+shape = SubResource("RectangleShape2D_eregq")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_eregq")

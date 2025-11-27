@@ -1,0 +1,64 @@
+[gd_scene load_steps=13 format=3 uid="uid://ca64mppgj7cmf"]
+
+[ext_resource type="Texture2D" uid="uid://b0en2xna3n4v4" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-0.png" id="1_n7tpg"]
+[ext_resource type="Texture2D" uid="uid://dxfpbix1scrls" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-1.png" id="2_2ldv0"]
+[ext_resource type="Texture2D" uid="uid://hbqtxsbmc5br" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-2.png" id="3_3201k"]
+[ext_resource type="Texture2D" uid="uid://dqx85ev70rkwu" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-3.png" id="4_ijaji"]
+[ext_resource type="Texture2D" uid="uid://dmh1d06wpiutu" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-4.png" id="5_bhkgi"]
+[ext_resource type="Texture2D" uid="uid://b5mjdueo1l521" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-5.png" id="6_nvo5m"]
+[ext_resource type="Texture2D" uid="uid://d3sd2b3o4mxef" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-6.png" id="7_ms7sw"]
+[ext_resource type="Texture2D" uid="uid://d0li2vv8rovvb" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-7.png" id="8_upqh2"]
+[ext_resource type="Texture2D" uid="uid://csq6wqppvehrl" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-8.png" id="9_sgkyh"]
+[ext_resource type="Texture2D" uid="uid://cinal6utjh5pf" path="res://images/flag_frames/119866d2d76b48a7dade97865a7ac33eCbfsAa0m9fOCe5Ye-9.png" id="10_2odw8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ggvp8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n7tpg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2ldv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3201k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ijaji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bhkgi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nvo5m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ms7sw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_upqh2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_sgkyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2odw8")
+}],
+"loop": true,
+"name": &"flags",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ldv0"]
+
+[node name="GoalFlag" type="Area2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ggvp8")
+animation = &"flags"
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2ldv0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
